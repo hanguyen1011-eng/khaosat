@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khảo sát DeepTruth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .survey-container {
+            transition: all 0.5s ease-in-out;
+            transform: scale(1);
+            opacity: 1;
+        }
+        .survey-container.hidden {
+            transform: scale(0.95);
+            opacity: 0;
+            height: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .results-container {
+            animation: fadeInScale 0.5s ease-in-out;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Survey Card -->
+    <div id="survey-form-section" class="survey-container bg-white p-8 rounded-xl shadow-lg w-full max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Khảo sát: Tác động của video ngắn tạo bằng AI</h1>
+            <p class="text-gray-600">Bạn đã bao giờ tự hỏi về ảnh hưởng của những video ngắn được tạo bởi Trí tuệ nhân tạo (AI) trên các nền tảng mạng xã hội chưa? Cuộc khảo sát này nhằm mục đích tìm hiểu về trải nghiệm và góc nhìn của bạn đối với loại nội dung này.</p>
+        </div>
+
+        <form id="surveyForm" class="space-y-8">
+            <!-- Phần 1: Thông tin chung -->
+            <div>
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">1. Thông tin chung về trải nghiệm của bạn</h2>
+                <div class="space-y-4">
+                    <!-- Question 1 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Bạn có thường xuyên xem video ngắn trên các nền tảng như TikTok, YouTube Shorts, hoặc Instagram Reels không?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="freq" value="Rất thường xuyên" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Rất thường xuyên (Hàng ngày)</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="freq" value="Thường xuyên" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Thường xuyên (Vài lần một tuần)</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="freq" value="Thỉnh thoảng" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Thỉnh thoảng (Vài lần một tháng)</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="freq" value="Hiếm khi/Không bao giờ" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Hiếm khi/Không bao giờ</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Question 2 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Bạn có biết rằng một số video bạn xem được tạo hoàn toàn bằng AI không?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="know_ai" value="Có, tôi biết" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Có, tôi biết</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="know_ai" value="Không, tôi không biết" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không, tôi không biết</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="know_ai" value="Tôi không chắc chắn" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Tôi không chắc chắn</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần 2: Góc nhìn tích cực -->
+            <div>
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">2. Góc nhìn của bạn về tác động tích cực</h2>
+                <div class="space-y-4">
+                    <!-- Question 3 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Bạn có thấy những video ngắn được tạo bằng AI giúp bạn giải trí hoặc học hỏi nhanh hơn không?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="benefit" value="Có, rất hữu ích" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Có, rất hữu ích</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="benefit" value="Có, nhưng không đáng kể" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Có, nhưng không đáng kể</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="benefit" value="Không, không có tác dụng" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không, không có tác dụng</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="benefit" value="Không chắc chắn" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không chắc chắn</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Question 4 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Bạn có nghĩ rằng AI giúp cho việc sáng tạo video trở nên dễ dàng và tiếp cận hơn với mọi người không?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="access" value="Hoàn toàn đồng ý" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Hoàn toàn đồng ý</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="access" value="Đồng ý" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Đồng ý</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="access" value="Không đồng ý" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không đồng ý</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="access" value="Hoàn toàn không đồng ý" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Hoàn toàn không đồng ý</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần 3: Góc nhìn về những rủi ro -->
+            <div>
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">3. Góc nhìn của bạn về những rủi ro</h2>
+                <div class="space-y-4">
+                    <!-- Question 5 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Bạn có lo ngại về việc những video AI có thể lan truyền thông tin sai lệch ("deepfakes") không?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_fake" value="Có, rất lo ngại" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Có, rất lo ngại</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_fake" value="Có lo ngại" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Có lo ngại</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_fake" value="Không lo ngại" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không lo ngại</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_fake" value="Không chắc chắn" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không chắc chắn</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Question 6 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Theo bạn, những video được tạo bằng AI có làm giảm đi tính sáng tạo và giá trị của nội dung gốc không?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_creativity" value="Có, rất nhiều" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Có, rất nhiều</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_creativity" value="Có, ở một mức độ nào đó" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Có, ở một mức độ nào đó</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_creativity" value="Không, không ảnh hưởng" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không, không ảnh hưởng</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="risks_creativity" value="Không chắc chắn" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không chắc chắn</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần 4: Đề xuất và mong muốn -->
+            <div>
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">4. Đề xuất và mong muốn</h2>
+                <div class="space-y-4">
+                    <!-- Question 7 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Bạn muốn các nền tảng mạng xã hội có những quy định gì đối với video được tạo bằng AI?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="suggestions" value="Bắt buộc gắn nhãn 'tạo bởi AI'" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Bắt buộc gắn nhãn "tạo bởi AI"</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="suggestions" value="Kiểm duyệt chặt chẽ hơn" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Kiểm duyệt chặt chẽ hơn</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="suggestions" value="Hạn chế số lượng video AI" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Hạn chế số lượng video AI</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="suggestions" value="Không cần quy định đặc biệt nào cả" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Không cần quy định đặc biệt nào cả</span>
+                            </label>
+                            <div class="p-3">
+                                <label for="other_suggestions" class="block text-sm font-medium text-gray-700 mb-1">Khác (Vui lòng điền vào)</label>
+                                <textarea id="other_suggestions" name="other_suggestions" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Question 8 -->
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">Điều gì sẽ khiến bạn tin tưởng hơn vào nội dung video được tạo bởi AI?</p>
+                        <div class="flex flex-col space-y-2">
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="trust_factors" value="Nguồn thông tin được kiểm chứng rõ ràng" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Nguồn thông tin được kiểm chứng rõ ràng</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="trust_factors" value="Chất lượng nội dung cao" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Chất lượng nội dung cao</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="trust_factors" value="Tính giải trí cao" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Tính giải trí cao</span>
+                            </label>
+                            <label class="inline-flex items-center p-3 rounded-md cursor-pointer hover:bg-gray-100 transition-colors duration-200">
+                                <input type="radio" name="trust_factors" value="Sự minh bạch trong việc sử dụng AI" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">Sự minh bạch trong việc sử dụng AI</span>
+                            </label>
+                            <div class="p-3">
+                                <label for="other_trust" class="block text-sm font-medium text-gray-700 mb-1">Khác (Vui lòng điền vào)</label>
+                                <textarea id="other_trust" name="other_trust" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-center">
+                <button type="submit" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-indigo-700 transition-colors duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                    Gửi Khảo Sát
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Survey Results Section (Initially Hidden) -->
+    <div id="survey-results-section" class="results-container bg-white p-8 rounded-xl shadow-lg w-full max-w-4xl mx-auto hidden">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Kết quả Khảo sát của bạn</h1>
+            <p class="text-gray-600">Đây là tóm tắt câu trả lời và Điểm số DeepTruth của bạn. 
+</p>
+        </div>
+        <div class="flex items-center justify-center mb-8">
+            <div id="deep-truth-score" class="text-5xl font-bold text-indigo-600 bg-indigo-100 rounded-full w-24 h-24 flex items-center justify-center border-4 border-indigo-200 shadow-inner">
+                99
+            </div>
+        </div>
+        
+        <div id="results-summary" class="space-y-4 text-gray-700">
+            <!-- Results will be injected here by JavaScript -->
+        </div>
+
+        <div class="flex justify-center mt-8">
+            <button id="restart-survey" class="bg-gray-200 text-gray-800 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-300 transition-colors duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2">
+                Làm lại Khảo Sát
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('surveyForm');
+        const surveyFormSection = document.getElementById('survey-form-section');
+        const resultsSection = document.getElementById('survey-results-section');
+        const resultsSummary = document.getElementById('results-summary');
+        const deepTruthScoreDisplay = document.getElementById('deep-truth-score');
+        const restartSurveyBtn = document.getElementById('restart-survey');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+            const surveyData = {};
+            formData.forEach((value, key) => {
+                surveyData[key] = value;
+            });
+            
+            // Calculate DeepTruth Score based on a simple logic
+            let score = 0;
+            // Point for being aware of AI-generated content
+            if (surveyData.know_ai === "Có, tôi biết") {
+                score += 10;
+            } else if (surveyData.know_ai === "Tôi không chắc chắn") {
+                score += 5;
+            }
+            // Point for acknowledging risks
+            if (surveyData.risks_fake === "Có, rất lo ngại" || surveyData.risks_fake === "Có lo ngại") {
+                score += 10;
+            }
+            if (surveyData.risks_creativity === "Có, rất nhiều" || surveyData.risks_creativity === "Có, ở một mức độ nào đó") {
+                score += 10;
+            }
+            // Point for suggesting regulations
+            if (surveyData.suggestions && surveyData.suggestions !== "Không cần quy định đặc biệt nào cả") {
+                score += 10;
+            }
+            // Add a random bonus to make it feel more dynamic
+            score += Math.floor(Math.random() * 10);
+            
+            // Ensure score is between 0 and 100
+            score = Math.min(100, Math.max(0, score));
+
+            // Populate results section with submitted data
+            resultsSummary.innerHTML = ''; // Clear previous results
+            const titles = {
+                "freq": "Tần suất xem video ngắn",
+                "know_ai": "Mức độ nhận biết video AI",
+                "benefit": "Tác động tích cực",
+                "access": "Tiếp cận sáng tạo",
+                "risks_fake": "Lo ngại về Deepfakes",
+                "risks_creativity": "Lo ngại về giảm sáng tạo",
+                "suggestions": "Đề xuất quy định",
+                "trust_factors": "Yếu tố tin tưởng",
+                "other_suggestions": "Đề xuất khác",
+                "other_trust": "Yếu tố tin tưởng khác"
+            };
+
+            for (const key in surveyData) {
+                if (surveyData[key]) {
+                    const title = titles[key] || key;
+                    const p = document.createElement('p');
+                    p.innerHTML = `<span class="font-bold">${title}:</span> ${surveyData[key]}`;
+                    resultsSummary.appendChild(p);
+                }
+            }
+
+            // Update and show score
+            deepTruthScoreDisplay.innerText = score;
+
+            // Animate transition
+            surveyFormSection.classList.add('hidden');
+            setTimeout(() => {
+                surveyFormSection.style.display = 'none';
+                resultsSection.classList.remove('hidden');
+            }, 500);
+        });
+
+        restartSurveyBtn.addEventListener('click', function() {
+            resultsSection.classList.add('hidden');
+            surveyFormSection.style.display = 'block';
+            setTimeout(() => {
+                surveyFormSection.classList.remove('hidden');
+            }, 50);
+        });
+    </script>
+
+</body>
+</html>
